@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f20"><title>RK PANEL | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070c18;--panel:#101b32;--blue:#267cff;--light:#70aaff;--white:#f4f7ff;--muted:#9aaccb;--border:rgba(91,153,255,.22)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#142b51 0%,transparent 48%),var(--bg);color:var(--white);font-family:'Manrope','Hind Siliguri',sans-serif;min-height:100vh}
+.wrap{width:min(760px,92%);margin:30px auto}.brand{font-size:24px;font-weight:800;letter-spacing:2px;margin-bottom:8px}.brand span{color:var(--light)}.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.panel{background:linear-gradient(145deg,#12213b,#0c1629);border:1px solid var(--border);border-radius:16px;padding:22px;margin:15px 0}
+h1{font-size:22px;margin:0 0 16px}h2{font-size:16px;color:#8dbbff;margin:0 0 15px}
+label{display:block;font-size:12px;color:#c6d7f3;margin:13px 0 6px}
+input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid var(--border);background:#081326;color:white;font:inherit;font-size:13px;outline:none}
+textarea{min-height:90px;resize:vertical}input:focus,textarea:focus{border-color:#438dff}
+button{border:0;border-radius:9px;background:linear-gradient(100deg,#1765d5,#318cff);color:white;padding:12px 17px;font-weight:800;cursor:pointer;margin-top:15px}
+button.secondary{background:#203758;border:1px solid var(--border)}button.danger{background:#702b3b}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+.msg{font-size:12px;color:#91e3bd;margin-top:12px;white-space:pre-wrap}.muted{font-size:11px;color:var(--muted);line-height:1.7}.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:500px){.wrap{margin:18px auto}.panel{padding:17px}}
+</style></head><body><main class="wrap">
+<div class="brand">RK <span>PANEL</span> / ADMIN</div><p class="sub">Secure website control panel</p>
+<section id="loginPanel" class="panel"><h1>Admin Login</h1><p class="muted">শুধু অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করো। এই পেজে Public Sign-up নেই।</p>
+<label>Admin Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn">LOGIN</button><p id="loginMsg" class="msg"></p></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="row"><div><h1>Dashboard</h1><p id="who" class="muted"></p></div><div style="text-align:right"><button class="secondary" id="logoutBtn">LOG OUT</button></div></div></div>
+<div class="panel"><h2>NOTICE BOARD</h2><label>Notice text</label><textarea id="notice"></textarea></div>
+<div class="panel"><h2>APP INFORMATION</h2><label>App display name</label><input id="appName" maxlength="70">
+<div class="row"><div><label>Version</label><input id="version" maxlength="30" placeholder="1.0.0"></div><div><label>APK file name (display only)</label><input id="apkFileName" maxlength="100" placeholder="rk-panel.apk"></div></div>
+<label>Description</label><textarea id="description"></textarea>
+<label>APK download URL (use this if you host APK elsewhere)</label><input id="apkUrl" type="url" placeholder="https://example.com/app.apk">
+<p class="muted">APK Upload section may require enabling Firebase Storage and its billing plan. Do not enable paid billing unless a parent/guardian reviews it first.</p>
+<label>Or upload APK (max 100 MB in this starter)</label><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive">
+<button class="secondary" id="uploadBtn">UPLOAD APK</button><p id="uploadMsg" class="msg"></p></div>
+<div class="panel"><h2>FOUR ADVERTISEMENT LINKS</h2>
+<div id="adFields"></div><p class="muted">শুধু বৈধ, স্বচ্ছ বিজ্ঞাপন লিংক ব্যবহার করবে। বিজ্ঞাপন খোলাকে Adsterra/অন্য নেটওয়ার্কের verified view বলা যাবে না।</p></div>
+<div class="panel"><h2>SAVE WEBSITE SETTINGS</h2><button id="saveBtn">SAVE CHANGES</button><p id="saveMsg" class="msg"></p></div>
+<div class="panel"><h2>STATISTICS NOTE</h2><p class="muted">এই starter সংস্করণে নিরাপত্তার কারণে verified global analytics চালু করা হয়নি। ওয়েবসাইটের click/download সংখ্যা নির্ভরযোগ্যভাবে গণনা করতে server-side function/API যোগ করতে হবে; browser থেকে সরাসরি counter লিখলে তা সহজে জাল করা যায়।</p></div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let db,auth,storage,currentUser=null;
+const defaults={notice:"Welcome to RK PANEL!",appName:"RK PANEL APP",version:"1.0.0",description:"Get the latest RK PANEL application.",apkUrl:"",apkFileName:"",smartLinks:["","","",""],adTitles:["Advertisement 01","Advertisement 02","Advertisement 03","Advertisement 04"]};
+function showError(e){return e&&e.message?e.message:"Something went wrong."}
+function makeAdFields(){
+ const host=$("adFields");host.innerHTML="";
+ for(let i=0;i<4;i++){const div=document.createElement("div");div.innerHTML=`<label>Advertisement ${String(i+1).padStart(2,"0")} URL</label><input id="smart${i}" type="url" placeholder="https://...">`;host.appendChild(div);}
+}
+function fillForm(d){const v={...defaults,...(d||{})};$("notice").value=v.notice||"";$("appName").value=v.appName||"";$("version").value=v.version||"";$("description").value=v.description||"";$("apkUrl").value=v.apkUrl||"";$("apkFileName").value=v.apkFileName||"";for(let i=0;i<4;i++)$("smart"+i).value=(v.smartLinks||[])[i]||"";}
+function formData(){return {notice:$("notice").value.trim(),appName:$("appName").value.trim(),version:$("version").value.trim(),description:$("description").value.trim(),apkUrl:$("apkUrl").value.trim(),apkFileName:$("apkFileName").value.trim(),smartLinks:[0,1,2,3].map(i=>$("smart"+i).value.trim()),adTitles:defaults.adTitles,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};}
+async function loadSettings(){const s=await db.collection("site").doc("config").get();fillForm(s.exists?s.data():defaults);}
+async function signIn(){ $("loginMsg").textContent="";try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value); }catch(e){$("loginMsg").textContent="Login failed: "+showError(e);}}
+async function save(){ $("saveMsg").textContent="";try{await db.collection("site").doc("config").set(formData(),{merge:true});$("saveMsg").textContent="Saved successfully.";}catch(e){$("saveMsg").textContent="Save failed: "+showError(e);}}
+async function uploadApk(){
+ $("uploadMsg").textContent="";
+ const file=$("apkFile").files[0];if(!file){$("uploadMsg").textContent="আগে একটি APK ফাইল নির্বাচন করো।";return;}
+ if(!file.name.toLowerCase().endsWith(".apk")){$("uploadMsg").textContent="শুধু .apk ফাইল নির্বাচন করা যাবে।";return;}
+ if(file.size>100*1024*1024){$("uploadMsg").textContent="ফাইল 100 MB-এর বেশি।";return;}
+ try{
+  $("uploadMsg").textContent="Uploading…";
+  const ref=storage.ref("apk/latest.apk");
+  await ref.put(file,{contentType:"application/vnd.android.package-archive"});
+  const url=await ref.getDownloadURL();
+  $("apkUrl").value=url;$("apkFileName").value=file.name;
+  $("uploadMsg").textContent="Upload complete. এবার SAVE CHANGES চাপো।";
+ }catch(e){$("uploadMsg").textContent="Upload failed: "+showError(e)+". Storage setup/billing may be required.";}
+}
+function boot(){
+ if(!window.firebaseConfig||!firebaseConfig.apiKey||firebaseConfig.apiKey==="YOUR_API_KEY"){
+  $("loginMsg").textContent="প্রথমে firebase-config.js ফাইলে Firebase config বসাতে হবে।";$("loginBtn").disabled=true;return;
+ }
+ firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();makeAdFields();
+ $("loginBtn").addEventListener("click",signIn);$("logoutBtn").addEventListener("click",()=>auth.signOut());$("saveBtn").addEventListener("click",save);$("uploadBtn").addEventListener("click",uploadApk);
+ auth.onAuthStateChanged(async user=>{
+  currentUser=user;
+  if(!user){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");return;}
+  try{
+   const adminDoc=await db.collection("admins").doc(user.uid).get();
+   if(!adminDoc.exists||adminDoc.data().role!=="admin"){await auth.signOut();$("loginMsg").textContent="এই অ্যাকাউন্ট Admin হিসেবে অনুমোদিত নয়।";return;}
+   $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("who").textContent=user.email||"Admin";await loadSettings();
+  }catch(e){$("loginMsg").textContent="Access check failed: "+showError(e);await auth.signOut();}
+ });
+}
+boot();
+</script></body></html>
