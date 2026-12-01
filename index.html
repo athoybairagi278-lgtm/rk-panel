@@ -15,7 +15,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#142b51 0%,transparent 48%),va
 .container{width:min(920px,92%);margin:auto}
 header{padding:22px 0;border-bottom:1px solid var(--border)}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:27px;font-weight:800;letter-spacing:2px;color:white}.logo span{color:var(--light)}
+..logo img {
+  width: 150px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+}
 .status{color:#70e6b1;font-size:11px;border:1px solid #236b54;padding:7px 12px;border-radius:30px}
 .hero{text-align:center;padding:65px 12px 40px}
 .tag{display:inline-block;background:#142b4e;color:#8dbbff;padding:8px 15px;border-radius:30px;font-size:11px;letter-spacing:2px;margin-bottom:22px}
