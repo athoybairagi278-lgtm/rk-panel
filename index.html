@@ -1,105 +1,1093 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080f20">
-<title>RK PANEL | FreeFire Panel Center</title>
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="RK PANEL - Premium Application Download Center">
+<title>RK PANEL | Premium Download Center</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#070c18;--panel:#101b32;--panel2:#142542;--blue:#267cff;--light:#70aaff;--white:#f4f7ff;--muted:#9aaccb;--border:rgba(91,153,255,.2)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(ellipse at 50% 0%,#142b51 0%,transparent 48%),var(--bg);color:var(--white);font-family:'Manrope','Hind Siliguri',sans-serif;min-height:100vh}
-.container{width:min(920px,92%);margin:auto}
-header{padding:22px 0;border-bottom:1px solid var(--border)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo img {
-  width: 150px;
-  height: 55px;
-  object-fit: contain;
-  display: block;
+:root{
+  --bg:#070b16;
+  --surface:#0d1526;
+  --surface2:#111e35;
+  --blue:#287cff;
+  --blue2:#65a5ff;
+  --cyan:#61d5ff;
+  --white:#f5f8ff;
+  --muted:#91a3c1;
+  --border:rgba(100,155,255,.17);
+  --glass:rgba(17,31,55,.72);
+  --shadow:0 20px 55px rgba(0,0,0,.28);
 }
-.status{color:#70e6b1;font-size:11px;border:1px solid #236b54;padding:7px 12px;border-radius:30px}
-.hero{text-align:center;padding:65px 12px 40px}
-.tag{display:inline-block;background:#142b4e;color:#8dbbff;padding:8px 15px;border-radius:30px;font-size:11px;letter-spacing:2px;margin-bottom:22px}
-.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.15;font-weight:800;letter-spacing:-2px}.hero h1 span{color:#60a0ff;text-shadow:0 0 30px #267cff55}
-.hero p{color:var(--muted);margin-top:17px;font-size:14px;line-height:1.8}
-.notice{background:linear-gradient(120deg,#14294a,#101b32);border:1px solid var(--border);border-left:4px solid var(--blue);padding:22px;border-radius:15px;margin:20px 0 35px;box-shadow:0 10px 35px #0003}
-.notice h2{color:#80b5ff;font-size:16px;margin-bottom:12px}.notice p{color:#d3e1fa;font-size:13px;line-height:1.9;white-space:pre-wrap}
-.section-title{font-size:21px;margin-bottom:8px}.section-desc{color:var(--muted);font-size:13px;margin-bottom:22px}
-.ad-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.card{background:linear-gradient(145deg,#12213b,#0c1629);border:1px solid var(--border);border-radius:15px;padding:21px;transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:#438dff;box-shadow:0 10px 30px #267cff20}
-.card-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}.ad-icon{width:43px;height:43px;display:grid;place-items:center;background:#1a3762;border-radius:12px;font-size:20px}
-.card h3{font-size:15px}.card p{color:var(--muted);font-size:11px;margin-top:5px}
-.ad-btn,.download-btn{display:block;text-align:center;text-decoration:none;border:1px solid #367fe7;border-radius:9px;padding:12px;color:white;font-size:12px;font-weight:800;background:#173d70;transition:.2s}
-.ad-btn:hover,.download-btn:hover{background:#267cff}
-.download-section{margin:40px 0;padding:30px 22px;border-radius:18px;text-align:center;background:linear-gradient(145deg,#132d53,#0d172b);border:1px solid #367fe755}
-.download-icon{font-size:35px;margin-bottom:13px}.download-section h2{font-size:23px;margin-bottom:9px}
-.download-section p{font-size:12px;color:var(--muted);margin-bottom:20px}
-.download-btn{background:linear-gradient(100deg,#1765d5,#318cff);max-width:300px;margin:auto;padding:15px;font-size:14px;box-shadow:0 8px 25px #267cff35}
-.small-note{font-size:11px;color:var(--muted);margin-top:12px}
-footer{border-top:1px solid var(--border);text-align:center;padding:25px 10px;color:#788ba9;font-size:11px}
-footer strong{color:#70aaff}
-@media(max-width:550px){.ad-grid{grid-template-columns:1fr}.hero{padding-top:48px}.logo{font-size:22px}.notice{padding:18px}}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--white);
+  font-family:'Manrope','Hind Siliguri',sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(39,113,255,.23),transparent 48%),
+    radial-gradient(circle at 0% 45%,rgba(0,174,255,.055),transparent 30%),
+    var(--bg);
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.14;
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(100,150,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(100,150,255,.035) 1px,transparent 1px);
+  background-size:45px 45px;
+}
+
+.container{
+  width:min(1080px,92%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header{
+  position:relative;
+  z-index:5;
+  border-bottom:1px solid var(--border);
+  background:rgba(7,11,22,.78);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+.nav{
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+}
+
+.logo-box{
+  width:54px;
+  height:54px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:linear-gradient(145deg,#173b70,#0b1830);
+  border:1px solid rgba(99,163,255,.35);
+  box-shadow:0 0 25px rgba(39,124,255,.17);
+  overflow:hidden;
+}
+
+.logo-box img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:4px;
+}
+
+.brand-text{
+  min-width:0;
+}
+
+.brand-name{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  line-height:1.1;
+  background:linear-gradient(100deg,#fff,#9ccaff,#4c91ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.brand-sub{
+  color:#8199bd;
+  font-size:9px;
+  letter-spacing:2.2px;
+  margin-top:5px;
+  font-weight:700;
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 13px;
+  border:1px solid rgba(56,211,151,.25);
+  background:rgba(31,155,105,.09);
+  border-radius:30px;
+  color:#72e8b8;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.status-dot{
+  width:7px;
+  height:7px;
+  background:#45e6a5;
+  border-radius:50%;
+  box-shadow:0 0 10px #45e6a5;
+}
+
+/* MAIN */
+
+main{
+  padding-bottom:35px;
+}
+
+/* ADVERTISEMENT */
+
+.ad-area{
+  width:100%;
+  min-height:60px;
+  margin:23px auto 8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  border-radius:12px;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  text-align:center;
+  padding:82px 12px 65px;
+  overflow:hidden;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:340px;
+  height:200px;
+  left:50%;
+  top:40px;
+  transform:translateX(-50%);
+  background:rgba(36,116,255,.13);
+  filter:blur(85px);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 16px;
+  border:1px solid rgba(91,153,255,.28);
+  border-radius:40px;
+  background:rgba(30,68,120,.28);
+  color:#9cc7ff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+
+.hero-tag span{
+  width:6px;
+  height:6px;
+  background:#58b7ff;
+  border-radius:50%;
+  box-shadow:0 0 10px #58b7ff;
+}
+
+.hero h1{
+  font-size:clamp(35px,7vw,68px);
+  line-height:1.12;
+  font-weight:800;
+  letter-spacing:-2.5px;
+}
+
+.hero h1 .welcome{
+  display:block;
+  color:#f3f7ff;
+}
+
+.hero h1 .brand-highlight{
+  display:inline-block;
+  margin-top:7px;
+  background:linear-gradient(100deg,#6baaff,#d9edff 45%,#3684ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 5px 22px rgba(38,124,255,.25));
+  letter-spacing:3px;
+}
+
+.hero-description{
+  max-width:570px;
+  margin:22px auto 0;
+  color:#9aacc9;
+  font-size:14px;
+  line-height:2;
+}
+
+.hero-line{
+  width:75px;
+  height:3px;
+  border-radius:10px;
+  margin:28px auto 0;
+  background:linear-gradient(90deg,transparent,#388aff,transparent);
+}
+
+/* NOTICE */
+
+.notice{
+  position:relative;
+  padding:24px;
+  margin:0 auto 58px;
+  border:1px solid rgba(94,153,255,.24);
+  border-radius:19px;
+  background:
+    linear-gradient(120deg,rgba(23,49,86,.82),rgba(12,22,40,.82));
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  overflow:hidden;
+}
+
+.notice:after{
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  right:-70px;
+  top:-85px;
+  background:rgba(45,128,255,.16);
+  filter:blur(45px);
+  pointer-events:none;
+}
+
+.notice-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.notice-icon{
+  width:39px;
+  height:39px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:rgba(42,119,255,.17);
+  border:1px solid rgba(91,153,255,.23);
+  font-size:19px;
+}
+
+.notice-heading h2{
+  font-size:15px;
+  letter-spacing:.8px;
+  color:#a9ceff;
+  font-weight:800;
+}
+
+.notice-label{
+  margin-left:auto;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#75aaff;
+  border:1px solid rgba(91,153,255,.23);
+  padding:6px 9px;
+  border-radius:20px;
+}
+
+.notice p{
+  position:relative;
+  z-index:1;
+  color:#d3e1f8;
+  font-size:13px;
+  line-height:2;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+/* APPLICATION SECTION */
+
+.section-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.section-kicker{
+  color:#6ca8ff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  margin-bottom:9px;
+}
+
+.apps-heading{
+  font-size:clamp(22px,4vw,30px);
+  font-weight:800;
+  letter-spacing:-.7px;
+}
+
+.apps-heading span{
+  color:#6daaff;
+}
+
+.section-desc{
+  margin-top:9px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.app-count{
+  flex-shrink:0;
+  padding:8px 12px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:#9fc6ff;
+  background:rgba(35,81,143,.16);
+  font-size:10px;
+  font-weight:800;
+}
+
+/* APP GRID */
+
+.app-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+
+.app-card{
+  position:relative;
+  min-width:0;
+  padding:23px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:
+    linear-gradient(145deg,rgba(19,34,59,.96),rgba(10,18,33,.98));
+  box-shadow:0 12px 35px rgba(0,0,0,.16);
+  overflow:hidden;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+  animation:cardIn .45s ease both;
+}
+
+.app-card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:22px;
+  right:22px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(99,164,255,.65),transparent);
+}
+
+.app-card:after{
+  content:"";
+  position:absolute;
+  width:130px;
+  height:130px;
+  top:-90px;
+  right:-65px;
+  background:rgba(43,123,255,.12);
+  filter:blur(35px);
+  pointer-events:none;
+}
+
+.app-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(76,151,255,.58);
+  box-shadow:0 20px 45px rgba(20,94,210,.14);
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.app-top{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:19px;
+  min-width:0;
+}
+
+.app-logo,.app-placeholder{
+  width:66px;
+  height:66px;
+  flex-shrink:0;
+  border-radius:17px;
+  border:1px solid rgba(104,166,255,.3);
+  background:linear-gradient(145deg,#1c3d6b,#10213c);
+  box-shadow:0 8px 22px rgba(0,0,0,.2);
+}
+
+.app-logo{
+  object-fit:cover;
+}
+
+.app-placeholder{
+  display:grid;
+  place-items:center;
+  font-size:27px;
+}
+
+.app-title-wrap{
+  min-width:0;
+}
+
+.app-card h3{
+  color:#f4f8ff;
+  font-size:17px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+
+.app-version{
+  color:#83b8ff;
+  font-size:11px;
+  margin-top:6px;
+  font-weight:700;
+}
+
+.app-description{
+  position:relative;
+  z-index:1;
+  color:#9eafcb;
+  font-size:12px;
+  line-height:1.9;
+  min-height:45px;
+  margin-bottom:17px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.app-meta{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:19px;
+}
+
+.meta-item{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:7px 10px;
+  border:1px solid rgba(92,146,226,.19);
+  border-radius:8px;
+  background:rgba(34,64,105,.35);
+  color:#b8d4ff;
+  font-size:10px;
+  font-weight:700;
+}
+
+.download-btn{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-height:47px;
+  text-decoration:none;
+  border:1px solid rgba(126,181,255,.5);
+  border-radius:11px;
+  padding:12px 16px;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  background:linear-gradient(105deg,#1764d4,#328cff);
+  box-shadow:0 7px 22px rgba(38,124,255,.19);
+  transition:all .25s ease;
+}
+
+.download-btn:hover{
+  background:linear-gradient(105deg,#287cff,#56a3ff);
+  box-shadow:0 10px 28px rgba(38,124,255,.32);
+  transform:translateY(-2px);
+}
+
+.download-icon{
+  font-size:17px;
+}
+
+/* LOADING / EMPTY / ERROR */
+
+.loading,.empty,.error{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 18px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:var(--glass);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.loading-mark{
+  width:30px;
+  height:30px;
+  margin:0 auto 14px;
+  border:3px solid rgba(92,153,255,.2);
+  border-top-color:#4d9aff;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.error{
+  color:#ffb2b2;
+  border-color:rgba(255,110,110,.25);
+}
+
+/* FOOTER */
+
+footer{
+  margin-top:75px;
+  padding:30px 12px;
+  border-top:1px solid var(--border);
+  background:rgba(6,10,20,.55);
+  text-align:center;
+}
+
+.footer-brand{
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#9ecaff;
+}
+
+.footer-line{
+  width:45px;
+  height:2px;
+  margin:13px auto;
+  background:#398aff;
+  border-radius:5px;
+}
+
+footer p{
+  color:#7185a5;
+  font-size:10px;
+  line-height:1.9;
+}
+
+footer strong{
+  color:#8ebcff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px){
+  .container{width:91%}
+  .nav{min-height:72px}
+  .logo-box{width:46px;height:46px}
+  .brand-name{font-size:19px}
+  .brand-sub{font-size:8px;letter-spacing:1.4px}
+  .status{font-size:9px;padding:8px 10px}
+  .hero{padding:62px 8px 48px}
+  .hero h1{letter-spacing:-1.5px}
+  .hero-description{font-size:13px}
+  .notice{padding:19px;margin-bottom:45px}
+  .section-header{align-items:flex-start}
+  .app-grid{grid-template-columns:1fr;gap:15px}
+  .app-card{padding:20px}
+  footer{margin-top:55px}
+}
+
+@media(max-width:370px){
+  .brand{gap:8px}
+  .brand-name{font-size:17px}
+  .brand-sub{letter-spacing:1px}
+  .status{font-size:8px;padding:7px 8px}
+  .section-header{flex-direction:column}
+  .app-card{padding:17px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="container nav">
-    <div class="logo">
-      <img src="https://i.postimg.cc/XvBf8wZK/file-000000005dac821185e3000985e6f972.png" alt="RK PANEL">
+
+    <div class="brand">
+      <div class="logo-box">
+        <img
+          src="https://i.postimg.cc/XvBf8wZK/file-000000005dac821185e3000985e6f972.png"
+          alt="RK PANEL Logo">
+      </div>
+
+      <div class="brand-text">
+        <div class="brand-name">RK PANEL</div>
+        <div class="brand-sub">PREMIUM DOWNLOAD CENTER</div>
+      </div>
     </div>
-    <div id="status">● WEBSITE ONLINE</div>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      WEBSITE ONLINE
+    </div>
+
   </div>
 </header>
+
 <main class="container">
-  
-<div style="width:100%; text-align:center; margin:20px auto; overflow:hidden;">
-  <script>
-    atOptions = {
-      'key' : '84bb84eab844e1bbdc62a24b0381f5c6',
-      'format' : 'iframe',
-      'height' : 60,
-      'width' : 468,
-      'params' : {}
-    };
-  </script>
-  <script data-cfasync="false" src="https://bellnewyork.org/22/84bb84eab844e1bbdc62a24b0381f5c6"></script>
-</div>
-<section class="hero"><div class="tag">PREMIUM APP DOWNLOAD CENTER</div><h1>WELCOME TO<br><span>RK PANEL</span></h1><p>Discover our latest application.<br>Simple, modern and convenient.</p></section>
-<section class="notice"><h2>📢 NOTICE BOARD</h2><p id="noticeText">Welcome to RK PANEL! Visit our advertisement section if you wish. Download information is available in the Download Center below.</p></section>
-<p class="section-desc">Optional sponsored links. Open only if interested.</p>
-<section class="download-section"><div class="download-icon">⬇</div><h2 id="appName">DOWNLOAD CENTER</h2><p id="appInfo">Get the latest RK PANEL application.</p><a class="download-btn" id="downloadBtn" href="#" rel="noopener">DOWNLOAD APK</a><p class="small-note" id="fileInfo"></p></section>
+
+  <!-- ADSTERRA BANNER -->
+  <div class="ad-area">
+    <script>
+      atOptions = {
+        'key' : '84bb84eab844e1bbdc62a24b0381f5c6',
+        'format' : 'iframe',
+        'height' : 60,
+        'width' : 468,
+        'params' : {}
+      };
+    </script>
+    <script
+      data-cfasync="false"
+      src="https://bellnewyork.org/22/84bb84eab844e1bbdc62a24b0381f5c6">
+    </script>
+  </div>
+
+  <!-- PREMIUM HERO -->
+  <section class="hero">
+    <div class="hero-content">
+
+      <div class="hero-tag">
+        <span></span>
+        PREMIUM APP DOWNLOAD CENTER
+      </div>
+
+      <h1>
+        <span class="welcome">WELCOME TO</span>
+        <span class="brand-highlight">RK PANEL</span>
+      </h1>
+
+      <p class="hero-description">
+        Discover premium applications in one place.<br>
+        Explore, experience and download with ease.
+      </p>
+
+      <div class="hero-line"></div>
+
+    </div>
+  </section>
+
+  <!-- NOTICE BOARD -->
+  <section class="notice">
+
+    <div class="notice-heading">
+      <div class="notice-icon">📢</div>
+      <h2>NOTICE BOARD</h2>
+      <span class="notice-label">LATEST UPDATE</span>
+    </div>
+
+    <p id="noticeText">Welcome to RK PANEL! Stay connected for the latest updates.</p>
+
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section class="applications" id="applications">
+
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">EXPLORE COLLECTION</div>
+        <h2 class="apps-heading">OUR <span>APPLICATIONS</span></h2>
+        <p class="section-desc">
+          Discover our latest applications and choose your preferred download.
+        </p>
+      </div>
+
+      <div class="app-count" id="appCount">LOADING...</div>
+    </div>
+
+    <div class="app-grid" id="appGrid">
+      <div class="loading">
+        <div class="loading-mark"></div>
+        Loading applications...
+      </div>
+    </div>
+
+  </section>
+
 </main>
-<footer><p>POWERED BY <strong>RK PANEL</strong></p><p style="margin-top:8px">© <span id="year"></span> RK PANEL. All rights reserved.</p></footer>
+
+<footer>
+  <div class="footer-brand">RK PANEL</div>
+  <div class="footer-line"></div>
+  <p>PREMIUM APP DOWNLOAD CENTER</p>
+  <p style="margin-top:8px">
+    © <span id="year"></span> <strong>RK PANEL</strong>. All rights reserved.
+  </p>
+</footer>
+
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
+
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
-const defaults={notice:"Welcome to RK PANEL! Visit our advertisement section if you wish. Download information is available in the Download Center below.",appName:"DOWNLOAD CENTER",version:"Latest version",description:"Get the latest RK PANEL application.",apkUrl:"",apkFileName:"",smartLinks:["","","",""],adTitles:["Advertisement 01","Advertisement 02","Advertisement 03","Advertisement 04"]};
-function applyConfig(c){
- const v={...defaults,...(c||{})};
- document.getElementById("noticeText").textContent=v.notice||defaults.notice;
- document.getElementById("appName").textContent=v.appName||"DOWNLOAD CENTER";
- document.getElementById("appInfo").textContent=[v.description||"",v.version?"Version: "+v.version:""].filter(Boolean).join(" · ");
- document.getElementById("downloadBtn").href=v.apkUrl||"#";
- document.getElementById("downloadBtn").style.opacity=v.apkUrl?"1":".5";
- document.getElementById("downloadBtn").onclick=v.apkUrl?null:(e=>{e.preventDefault();alert("APK is not available yet.");});
- document.getElementById("fileInfo").textContent=v.apkFileName||"";
- for(let i=0;i<4;i++){
-  const id="ad"+(i+1),a=document.getElementById(id),url=(v.smartLinks||[])[i]||"";
-  document.getElementById("adTitle"+(i+1)).textContent=(v.adTitles||defaults.adTitles)[i]||defaults.adTitles[i];
-  if(/^https?:\/\//i.test(url)){a.href=url;a.onclick=()=>{try{const key="rk_ad_click_"+(i+1);localStorage.setItem(key,String(Number(localStorage.getItem(key)||0)+1));}catch(e){}};}
-  else{a.href="#";a.onclick=e=>{e.preventDefault();alert("Advertisement link has not been configured yet.");};a.style.opacity=".5";}
- }
+/* SAME FIREBASE PROJECT AS ADMIN PANEL */
+
+window.firebaseConfig = {
+  apiKey: "AIzaSyArmYW3wxHznqVs9eDA8cHqG60clCFudww",
+  authDomain: "rk-panel-93c99.firebaseapp.com",
+  projectId: "rk-panel-93c99",
+  storageBucket: "rk-panel-93c99.firebasestorage.app",
+  messagingSenderId: "24853119280",
+  appId: "1:24853119280:web:c9090619768126eceb48f5"
+};
+
+/* PAGE ELEMENTS */
+
+const yearElement = document.getElementById("year");
+const noticeText = document.getElementById("noticeText");
+const appGrid = document.getElementById("appGrid");
+const appCount = document.getElementById("appCount");
+
+yearElement.textContent = new Date().getFullYear();
+
+/* SAFE URL VALIDATION */
+
+function safeHttpsUrl(value){
+  try{
+    const url = new URL(String(value || ""));
+
+    if(url.protocol !== "https:"){
+      return "";
+    }
+
+    return url.href;
+
+  }catch(error){
+    return "";
+  }
 }
-if(window.firebaseConfig && firebaseConfig.apiKey && firebaseConfig.apiKey!=="YOUR_API_KEY"){
- firebase.initializeApp(firebaseConfig);
- firebase.firestore().collection("site").doc("config").onSnapshot(s=>applyConfig(s.exists?s.data():defaults),()=>applyConfig(defaults));
-}else{applyConfig(defaults);}
+
+/* ERROR DISPLAY */
+
+function showAppError(message){
+  appGrid.replaceChildren();
+
+  const box = document.createElement("div");
+  box.className = "error";
+  box.textContent = message;
+
+  appGrid.appendChild(box);
+  appCount.textContent = "UNAVAILABLE";
+}
+
+/* CREATE APPLICATION CARD */
+
+function createAppCard(data,index){
+
+  const card = document.createElement("article");
+  card.className = "app-card";
+  card.style.animationDelay = Math.min(index * 70,500) + "ms";
+
+  const top = document.createElement("div");
+  top.className = "app-top";
+
+  const logoUrl = safeHttpsUrl(data.logo);
+
+  if(logoUrl){
+
+    const img = document.createElement("img");
+    img.className = "app-logo";
+    img.src = logoUrl;
+    img.alt = data.name || "Application";
+    img.loading = "lazy";
+
+    img.onerror = function(){
+      const placeholder = document.createElement("div");
+      placeholder.className = "app-placeholder";
+      placeholder.textContent = "📱";
+      img.replaceWith(placeholder);
+    };
+
+    top.appendChild(img);
+
+  }else{
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "app-placeholder";
+    placeholder.textContent = "📱";
+    top.appendChild(placeholder);
+
+  }
+
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "app-title-wrap";
+
+  const title = document.createElement("h3");
+  title.textContent = data.name || "Application";
+
+  const version = document.createElement("p");
+  version.className = "app-version";
+  version.textContent = data.version
+    ? "VERSION " + data.version
+    : "LATEST APPLICATION";
+
+  titleWrap.append(title,version);
+  top.appendChild(titleWrap);
+
+  const description = document.createElement("p");
+  description.className = "app-description";
+  description.textContent =
+    data.description || "Download this application and enjoy.";
+
+  const meta = document.createElement("div");
+  meta.className = "app-meta";
+
+  if(data.fileSize){
+
+    const size = document.createElement("span");
+    size.className = "meta-item";
+    size.textContent = "◈ SIZE: " + data.fileSize;
+
+    meta.appendChild(size);
+
+  }
+
+  const downloadUrl = safeHttpsUrl(data.downloadUrl);
+
+  card.append(top,description,meta);
+
+  if(downloadUrl){
+
+    const button = document.createElement("a");
+    button.className = "download-btn";
+    button.href = downloadUrl;
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+
+    const icon = document.createElement("span");
+    icon.className = "download-icon";
+    icon.textContent = "↓";
+
+    const label = document.createElement("span");
+    label.textContent = "DOWNLOAD NOW";
+
+    button.append(icon,label);
+    card.appendChild(button);
+
+  }else{
+
+    const unavailable = document.createElement("p");
+    unavailable.className = "empty";
+    unavailable.textContent = "Download is currently unavailable.";
+
+    card.appendChild(unavailable);
+
+  }
+
+  return card;
+}
+
+/* FIREBASE INITIALIZATION */
+
+try{
+
+  if(typeof firebase === "undefined"){
+    throw new Error("Firebase SDK লোড হয়নি। Internet connection পরীক্ষা করুন।");
+  }
+
+  const config = window.firebaseConfig;
+
+  if(!config || !config.apiKey){
+    throw new Error("Firebase Config পাওয়া যায়নি।");
+  }
+
+  if(!firebase.apps.length){
+    firebase.initializeApp(config);
+  }
+
+  const db = firebase.firestore();
+
+  /* LIVE NOTICE BOARD */
+
+  db.collection("site")
+    .doc("config")
+    .onSnapshot(
+
+      function(snapshot){
+
+        if(snapshot.exists){
+
+          const data = snapshot.data() || {};
+
+          noticeText.textContent =
+            data.notice || "Welcome to RK PANEL! Stay connected for updates.";
+
+        }
+
+      },
+
+      function(error){
+
+        console.error("Notice Board Error:",error);
+
+        noticeText.textContent =
+          "Notice আপাতত লোড করা যাচ্ছে না।";
+
+      }
+
+    );
+
+  /* LIVE APPLICATION LIST */
+
+  db.collection("apps")
+    .onSnapshot(
+
+      function(snapshot){
+
+        appGrid.replaceChildren();
+
+        if(snapshot.empty){
+
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent =
+            "No applications available right now. Please check again later.";
+
+          appGrid.appendChild(empty);
+          appCount.textContent = "0 APPLICATIONS";
+
+          return;
+        }
+
+        const apps = [];
+
+        snapshot.forEach(function(doc){
+
+          apps.push({
+            id:doc.id,
+            ...doc.data()
+          });
+
+        });
+
+        /* NEWEST FIRST */
+
+        apps.sort(function(a,b){
+
+          const timeA = a.createdAt && typeof a.createdAt.toMillis === "function"
+            ? a.createdAt.toMillis()
+            : 0;
+
+          const timeB = b.createdAt && typeof b.createdAt.toMillis === "function"
+            ? b.createdAt.toMillis()
+            : 0;
+
+          return timeB - timeA;
+
+        });
+
+        apps.forEach(function(app,index){
+
+          appGrid.appendChild(
+            createAppCard(app,index)
+          );
+
+        });
+
+        appCount.textContent =
+          apps.length + (apps.length === 1 ? " APPLICATION" : " APPLICATIONS");
+
+      },
+
+      function(error){
+
+        console.error("Applications Firestore Error:",error);
+
+        if(error.code === "permission-denied"){
+
+          showAppError(
+            "Applications দেখার অনুমতি নেই। Firestore Rules পরীক্ষা করুন।"
+          );
+
+        }else{
+
+          showAppError(
+            "Applications লোড করা যাচ্ছে না। Internet connection অথবা Firebase সেটিংস পরীক্ষা করুন।"
+          );
+
+        }
+
+      }
+
+    );
+
+}catch(error){
+
+  console.error("Firebase Initialization Error:",error);
+
+  showAppError(
+    error.message || "Firebase connection failed."
+  );
+
+}
 </script>
-</body></html>
+
+</body>
+</html>
