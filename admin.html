@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080f20">
-<title>RK PANEL | Admin</title>
+<title>RK PANEL | Premium Admin</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -22,29 +22,43 @@
 *{box-sizing:border-box}
 body{
 margin:0;
-background:radial-gradient(ellipse at 50% 0%,#142b51 0%,transparent 48%),var(--bg);
+background:radial-gradient(ellipse at 50% 0%,#142b51,transparent 48%),var(--bg);
 color:var(--white);
-font-family:'Manrope','Hind Siliguri',sans-serif;
+font-family:Manrope,'Hind Siliguri',sans-serif;
 min-height:100vh
 }
 .wrap{width:min(760px,92%);margin:30px auto}
-.brand{font-size:24px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
-.brand span{color:var(--light)}
-.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
-.panel{
-background:linear-gradient(145deg,#12213b,#0c1629);
-border:1px solid var(--border);
-border-radius:16px;
-padding:22px;
-margin:15px 0
+.brand{font-size:27px;font-weight:800;letter-spacing:2px}
+.brand span{
+background:linear-gradient(100deg,#70aaff,#d8e8ff,#3988ff);
+-webkit-background-clip:text;
+color:transparent
 }
-h1{font-size:22px;margin:0 0 16px}
-h2{font-size:16px;color:#8dbbff;margin:0 0 15px}
-label{display:block;font-size:12px;color:#c6d7f3;margin:13px 0 6px}
+.sub,.muted{
+color:var(--muted);
+font-size:12px;
+line-height:1.8
+}
+.panel{
+background:linear-gradient(145deg,#142747,#0b1528);
+border:1px solid var(--border);
+border-radius:18px;
+padding:22px;
+margin:16px 0;
+box-shadow:0 12px 35px #0003
+}
+h1{font-size:23px}
+h2{font-size:17px;color:#91bdff}
+label{
+display:block;
+font-size:12px;
+margin:14px 0 7px;
+color:#c6d7f3
+}
 input,textarea{
 width:100%;
-padding:12px;
-border-radius:9px;
+padding:13px;
+border-radius:10px;
 border:1px solid var(--border);
 background:#081326;
 color:white;
@@ -52,27 +66,37 @@ font:inherit;
 font-size:13px;
 outline:none
 }
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:85px}
 input:focus,textarea:focus{border-color:#438dff}
 button{
 border:0;
-border-radius:9px;
+border-radius:10px;
+padding:13px 18px;
 background:linear-gradient(100deg,#1765d5,#318cff);
 color:white;
-padding:12px 17px;
 font-weight:800;
 cursor:pointer;
-margin-top:15px
+margin-top:14px
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:#203758;border:1px solid var(--border)}
+button.secondary{background:#203758}
 button.danger{background:#702b3b}
+button:disabled{opacity:.5;cursor:not-allowed}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row>*{flex:1;min-width:0}
-.msg{font-size:12px;color:#91e3bd;margin-top:12px;white-space:pre-wrap}
-.muted{font-size:11px;color:var(--muted);line-height:1.7}
+.msg{
+font-size:12px;
+color:#91e3bd;
+white-space:pre-wrap;
+margin-top:12px
+}
 .hidden{display:none!important}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+.app-item{
+border:1px solid var(--border);
+border-radius:13px;
+padding:15px;
+margin:12px 0
+}
+.app-item h3{margin:0 0 7px}
 @media(max-width:500px){
 .wrap{margin:18px auto}
 .panel{padding:17px}
@@ -84,17 +108,16 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <main class="wrap">
 
 <div class="brand">RK <span>PANEL</span> / ADMIN</div>
-<p class="sub">Secure website control panel</p>
+<p class="sub">PREMIUM WEBSITE CONTROL CENTER</p>
 
 <section id="loginPanel" class="panel">
 <h1>Admin Login</h1>
-<p class="muted">শুধু অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করো। এই পেজে Public Sign-up নেই।</p>
 
 <label>Admin Email</label>
-<input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
+<input id="email" type="email" autocomplete="username">
 
 <label>Password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<input id="password" type="password" autocomplete="current-password">
 
 <button id="loginBtn" type="button">LOGIN</button>
 <p id="loginMsg" class="msg"></p>
@@ -103,28 +126,30 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <section id="dashboard" class="hidden">
 
 <div class="panel">
-<div class="row">
-<div>
 <h1>Dashboard</h1>
 <p id="who" class="muted"></p>
-</div>
-<div style="text-align:right">
 <button class="secondary" id="logoutBtn" type="button">LOG OUT</button>
-</div>
-</div>
 </div>
 
 <div class="panel">
 <h2>NOTICE BOARD</h2>
-<label>Notice text</label>
+<label>Notice Text</label>
 <textarea id="notice"></textarea>
 </div>
 
 <div class="panel">
-<h2>APP INFORMATION</h2>
+<h2>ADD / EDIT APPLICATION</h2>
 
-<label>App display name</label>
-<input id="appName" maxlength="70">
+<input type="hidden" id="appId">
+
+<label>Application Name</label>
+<input id="name" maxlength="70" placeholder="Example App">
+
+<label>Application Logo / Icon URL</label>
+<input id="logo" type="url" placeholder="https://example.com/icon.png">
+
+<label>Description</label>
+<textarea id="description"></textarea>
 
 <div class="row">
 <div>
@@ -132,256 +157,362 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <input id="version" maxlength="30" placeholder="1.0.0">
 </div>
 <div>
-<label>APK file name (display only)</label>
-<input id="apkFileName" maxlength="100" placeholder="rk-panel.apk">
+<label>File Size</label>
+<input id="fileSize" maxlength="30" placeholder="25 MB">
 </div>
 </div>
 
-<label>Description</label>
-<textarea id="description"></textarea>
+<label>Download Link (Admin Only)</label>
+<input id="downloadUrl" type="url" placeholder="https://www.mediafire.com/file/...">
 
-<label>APK download URL (use this if you host APK elsewhere)</label>
-<input id="apkUrl" type="url" placeholder="https://example.com/app.apk">
+<button id="addBtn" type="button">SAVE APPLICATION</button>
+<button class="secondary" id="clearBtn" type="button">CLEAR FORM</button>
 
-<p class="muted">APK Upload section may require enabling Firebase Storage and its billing plan. Do not enable paid billing unless a parent/guardian reviews it first.</p>
+<p id="appMsg" class="msg"></p>
+</div>
 
-<label>Or upload APK (max 100 MB in this starter)</label>
-<input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive">
-
-<button class="secondary" id="uploadBtn" type="button">UPLOAD APK</button>
-<p id="uploadMsg" class="msg"></p>
+<div class="panel">
+<h2>APPLICATION MANAGER</h2>
+<div id="appList">Loading...</div>
 </div>
 
 <div class="panel">
 <h2>SAVE WEBSITE SETTINGS</h2>
-<button id="saveBtn" type="button">SAVE CHANGES</button>
+<button id="saveSettingsBtn" type="button">SAVE NOTICE</button>
 <p id="saveMsg" class="msg"></p>
-</div>
-
-<div class="panel">
-<h2>STATISTICS NOTE</h2>
-<p class="muted">এই starter সংস্করণে নিরাপত্তার কারণে verified global analytics চালু করা হয়নি। ওয়েবসাইটের click/download সংখ্যা নির্ভরযোগ্যভাবে গণনা করতে server-side function/API যোগ করতে হবে; browser থেকে সরাসরি counter লিখলে তা সহজে জাল করা যায়।</p>
 </div>
 
 </section>
 </main>
 
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 
-<script src="firebase-config.js"></script>
+<!-- Firebase Config: সরাসরি এখানে যুক্ত -->
+<script>
+window.firebaseConfig = {
+  apiKey: "AIzaSyArmYW3wxHznqVs9eDA8cHqG60clCFudww",
+  authDomain: "rk-panel-93c99.firebaseapp.com",
+  projectId: "rk-panel-93c99",
+  storageBucket: "rk-panel-93c99.firebasestorage.app",
+  messagingSenderId: "24853119280",
+  appId: "1:24853119280:web:c9090619768126eceb48f5"
+};
+</script>
 
 <script>
 const $ = id => document.getElementById(id);
 
-let db,auth,storage,currentUser=null;
+let auth = null;
+let db = null;
+let appSubscription = null;
+let firebaseReady = false;
+let loginInProgress = false;
 
-const defaults={
-notice:"Welcome to RK PANEL!",
-appName:"RK PANEL APP",
-version:"1.0.0",
-description:"Get the latest RK PANEL application.",
-apkUrl:"",
-apkFileName:""
-};
-
-function showError(e){
-return e&&e.message?e.message:"Something went wrong.";
+function msg(id,text){
+  $(id).textContent = text;
 }
 
-function fillForm(d){
-const v={...defaults,...(d||{})};
+function errorText(e){
+  const code = e?.code || "";
 
-$("notice").value=v.notice||"";
-$("appName").value=v.appName||"";
-$("version").value=v.version||"";
-$("description").value=v.description||"";
-$("apkUrl").value=v.apkUrl||"";
-$("apkFileName").value=v.apkFileName||"";
+  const messages = {
+    "auth/invalid-email":"Email address সঠিক নয়।",
+    "auth/user-not-found":"এই Email দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি।",
+    "auth/wrong-password":"Password ভুল হয়েছে।",
+    "auth/invalid-credential":"Email অথবা Password সঠিক নয়।",
+    "auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।",
+    "auth/network-request-failed":"Internet connection পরীক্ষা করুন।",
+    "auth/operation-not-allowed":"Firebase Email/Password Login চালু নেই।"
+  };
+
+  return messages[code] || e?.message || "Unknown error";
 }
 
-function formData(){
-return {
-notice:$("notice").value.trim(),
-appName:$("appName").value.trim(),
-version:$("version").value.trim(),
-description:$("description").value.trim(),
-apkUrl:$("apkUrl").value.trim(),
-apkFileName:$("apkFileName").value.trim(),
-updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-};
-}
-
-async function loadSettings(){
-const s=await db.collection("site").doc("config").get();
-fillForm(s.exists?s.data():defaults);
-}
-
-async function signIn(){
-$("loginMsg").textContent="";
-
-const email=$("email").value.trim();
-const password=$("password").value;
-
-if(!email||!password){
-$("loginMsg").textContent="Email এবং Password দুটোই লিখো।";
-return;
-}
-
-$("loginBtn").disabled=true;
-$("loginBtn").textContent="LOGGING IN...";
-
-try{
-await auth.signInWithEmailAndPassword(email,password);
-}
-catch(e){
-$("loginMsg").textContent="Login failed: "+showError(e);
-$("loginBtn").disabled=false;
-$("loginBtn").textContent="LOGIN";
-}
-}
-
-async function save(){
-$("saveMsg").textContent="";
-
-try{
-await db.collection("site").doc("config").set(formData(),{merge:true});
-$("saveMsg").textContent="Saved successfully.";
-}
-catch(e){
-$("saveMsg").textContent="Save failed: "+showError(e);
-}
-}
-
-async function uploadApk(){
-$("uploadMsg").textContent="";
-
-const file=$("apkFile").files[0];
-
-if(!file){
-$("uploadMsg").textContent="আগে একটি APK ফাইল নির্বাচন করো।";
-return;
-}
-
-if(!file.name.toLowerCase().endsWith(".apk")){
-$("uploadMsg").textContent="শুধু .apk ফাইল নির্বাচন করা যাবে।";
-return;
-}
-
-if(file.size>100*1024*1024){
-$("uploadMsg").textContent="ফাইল 100 MB-এর বেশি।";
-return;
-}
-
-try{
-$("uploadMsg").textContent="Uploading…";
-
-const ref=storage.ref("apk/latest.apk");
-
-await ref.put(file,{
-contentType:"application/vnd.android.package-archive"
-});
-
-const url=await ref.getDownloadURL();
-
-$("apkUrl").value=url;
-$("apkFileName").value=file.name;
-
-$("uploadMsg").textContent="Upload complete. এবার SAVE CHANGES চাপো।";
-}
-catch(e){
-$("uploadMsg").textContent="Upload failed: "+showError(e)+". Storage setup/billing may be required.";
-}
-}
-
-async function checkAdmin(user){
-try{
-const adminDoc=await db.collection("admins").doc(user.uid).get();
-
-if(!adminDoc.exists||adminDoc.data().role!=="admin"){
-await auth.signOut();
-$("loginMsg").textContent="এই অ্যাকাউন্ট Admin হিসেবে অনুমোদিত নয়।";
-return;
-}
-
-$("loginPanel").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-$("who").textContent=user.email||"Admin";
-
-await loadSettings();
-
-}
-catch(e){
-$("loginMsg").textContent="Access check failed: "+showError(e);
-await auth.signOut();
-}
-}
-
-function boot(){
-
-if(!window.firebaseConfig||!window.firebaseConfig.apiKey||
-window.firebaseConfig.apiKey==="YOUR_API_KEY"){
-
-$("loginMsg").textContent="প্রথমে firebase-config.js ফাইলে Firebase config বসাতে হবে।";
-$("loginBtn").disabled=true;
-return;
-}
-
-if(typeof firebase==="undefined"){
-$("loginMsg").textContent="Firebase SDK লোড হয়নি। ইন্টারনেট সংযোগ ও SDK script পরীক্ষা করো।";
-$("loginBtn").disabled=true;
-return;
-}
-
-try{
-
-if(!firebase.apps.length){
-firebase.initializeApp(window.firebaseConfig);
-}
-
-auth=firebase.auth();
-db=firebase.firestore();
-storage=firebase.storage();
-
+/* Login button event আগে থেকেই যুক্ত */
 $("loginBtn").addEventListener("click",signIn);
 
-$("password").addEventListener("keydown",e=>{
-if(e.key==="Enter")signIn();
+$("email").addEventListener("keydown",e=>{
+  if(e.key==="Enter") signIn();
 });
 
-$("email").addEventListener("keydown",e=>{
-if(e.key==="Enter")signIn();
+$("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter") signIn();
 });
 
 $("logoutBtn").addEventListener("click",()=>{
-auth.signOut();
+  if(auth) auth.signOut();
 });
 
-$("saveBtn").addEventListener("click",save);
-$("uploadBtn").addEventListener("click",uploadApk);
+$("addBtn").addEventListener("click",saveApp);
+$("clearBtn").addEventListener("click",clearForm);
+$("saveSettingsBtn").addEventListener("click",saveSettings);
 
-auth.onAuthStateChanged(async user=>{
-currentUser=user;
+/* Firebase initialization */
+function boot(){
+  try{
+    if(typeof firebase==="undefined"){
+      msg("loginMsg","Firebase SDK লোড হয়নি। Internet connection পরীক্ষা করুন।");
+      return;
+    }
 
-if(!user){
-$("loginPanel").classList.remove("hidden");
-$("dashboard").classList.add("hidden");
-$("loginBtn").disabled=false;
-$("loginBtn").textContent="LOGIN";
-return;
+    const config = window.firebaseConfig;
+
+    if(!config || !config.apiKey){
+      msg("loginMsg","Firebase Config পাওয়া যায়নি।");
+      return;
+    }
+
+    if(!firebase.apps.length){
+      firebase.initializeApp(config);
+    }
+
+    auth = firebase.auth();
+    db = firebase.firestore();
+    firebaseReady = true;
+
+    msg("loginMsg","Firebase প্রস্তুত। Admin Login করুন।");
+
+    auth.onAuthStateChanged(async user=>{
+      if(!user){
+        if(appSubscription){
+          appSubscription();
+          appSubscription=null;
+        }
+
+        $("loginPanel").classList.remove("hidden");
+        $("dashboard").classList.add("hidden");
+        $("loginBtn").disabled=false;
+        $("loginBtn").textContent="LOGIN";
+        loginInProgress=false;
+        return;
+      }
+
+      await checkAdmin(user);
+
+    },e=>{
+      msg("loginMsg","Authentication error: "+errorText(e));
+    });
+
+  }catch(e){
+    msg("loginMsg","Firebase initialization failed: "+errorText(e));
+  }
 }
 
-await checkAdmin(user);
-});
+/* Login */
+async function signIn(){
+  if(loginInProgress) return;
 
-}
-catch(e){
-$("loginMsg").textContent="Initialization failed: "+showError(e);
-}
+  if(!firebaseReady || !auth){
+    msg("loginMsg","Firebase প্রস্তুত নয়। Config বা SDK পরীক্ষা করুন।");
+    return;
+  }
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!email || !password){
+    msg("loginMsg","Email ও Password লিখুন।");
+    return;
+  }
+
+  loginInProgress=true;
+  $("loginBtn").disabled=true;
+  $("loginBtn").textContent="LOGGING IN...";
+  msg("loginMsg","Login পরীক্ষা করা হচ্ছে...");
+
+  try{
+    await auth.signInWithEmailAndPassword(email,password);
+  }catch(e){
+    msg("loginMsg","Login failed: "+errorText(e));
+    loginInProgress=false;
+    $("loginBtn").disabled=false;
+    $("loginBtn").textContent="LOGIN";
+  }
 }
 
+/* Admin verification */
+async function checkAdmin(user){
+  try{
+    const doc=await db.collection("admins").doc(user.uid).get();
+
+    if(!doc.exists || doc.data().role!=="admin"){
+      await auth.signOut();
+      msg("loginMsg","এই অ্যাকাউন্ট Admin হিসেবে অনুমোদিত নয়।");
+      return;
+    }
+
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("who").textContent=user.email || "Admin";
+    loginInProgress=false;
+
+    await loadSettings();
+    listenApps();
+
+  }catch(e){
+    msg("loginMsg","Admin যাচাই করা যায়নি: "+errorText(e));
+    await auth.signOut();
+  }
+}
+
+/* Load old website settings */
+async function loadSettings(){
+  const s=await db.collection("site").doc("config").get();
+
+  $("notice").value=s.exists ? (s.data().notice || "") : "";
+}
+
+/* Save notice without deleting old fields */
+async function saveSettings(){
+  try{
+    await db.collection("site").doc("config").set({
+      notice:$("notice").value.trim(),
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true});
+
+    msg("saveMsg","Notice saved successfully.");
+
+  }catch(e){
+    msg("saveMsg","Save failed: "+errorText(e));
+  }
+}
+
+/* Clear application form */
+function clearForm(){
+  [
+    "appId","name","logo","description",
+    "version","fileSize","downloadUrl"
+  ].forEach(id=>$(id).value="");
+
+  msg("appMsg","");
+  $("addBtn").textContent="SAVE APPLICATION";
+}
+
+/* Add or update app */
+async function saveApp(){
+  const id=$("appId").value;
+  const name=$("name").value.trim();
+  const logo=$("logo").value.trim();
+  const description=$("description").value.trim();
+  const version=$("version").value.trim();
+  const fileSize=$("fileSize").value.trim();
+  const downloadUrl=$("downloadUrl").value.trim();
+
+  if(!name || !downloadUrl){
+    msg("appMsg","App Name ও Download Link আবশ্যক।");
+    return;
+  }
+
+  try{
+    const u=new URL(downloadUrl);
+
+    if(u.protocol!=="https:"){
+      msg("appMsg","শুধু HTTPS Download Link ব্যবহার করুন।");
+      return;
+    }
+
+    const data={
+      name,
+      logo,
+      description,
+      version,
+      fileSize,
+      downloadUrl,
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    if(id){
+      await db.collection("apps").doc(id).update(data);
+    }else{
+      data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection("apps").add(data);
+    }
+
+    msg("appMsg","Application saved successfully.");
+    clearForm();
+
+  }catch(e){
+    msg("appMsg","Save failed: "+errorText(e));
+  }
+}
+
+/* Listen to applications */
+function listenApps(){
+  if(appSubscription) appSubscription();
+
+  appSubscription=db.collection("apps")
+  .orderBy("createdAt","desc")
+  .onSnapshot(snapshot=>{
+    const list=$("appList");
+    list.innerHTML="";
+
+    if(snapshot.empty){
+      list.textContent="No applications added yet.";
+      return;
+    }
+
+    snapshot.forEach(doc=>{
+      const d=doc.data();
+
+      const item=document.createElement("div");
+      item.className="app-item";
+
+      const title=document.createElement("h3");
+      title.textContent=d.name || "Unnamed App";
+
+      const detail=document.createElement("p");
+      detail.className="muted";
+      detail.textContent=
+        "Version: "+(d.version||"-")+
+        " | Size: "+(d.fileSize||"-");
+
+      const edit=document.createElement("button");
+      edit.textContent="EDIT";
+      edit.onclick=()=>editApp(doc.id,d);
+
+      const del=document.createElement("button");
+      del.textContent="DELETE";
+      del.className="danger";
+      del.onclick=()=>deleteApp(doc.id);
+
+      item.append(title,detail,edit,del);
+      list.appendChild(item);
+    });
+
+  },e=>{
+    $("appList").textContent="Load failed: "+errorText(e);
+  });
+}
+
+/* Edit app */
+function editApp(id,d){
+  $("appId").value=id;
+  $("name").value=d.name||"";
+  $("logo").value=d.logo||"";
+  $("description").value=d.description||"";
+  $("version").value=d.version||"";
+  $("fileSize").value=d.fileSize||"";
+  $("downloadUrl").value=d.downloadUrl||"";
+
+  $("addBtn").textContent="UPDATE APPLICATION";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* Delete app */
+async function deleteApp(id){
+  if(!confirm("এই অ্যাপটি মুছে ফেলতে চান?")) return;
+
+  try{
+    await db.collection("apps").doc(id).delete();
+  }catch(e){
+    msg("appMsg","Delete failed: "+errorText(e));
+  }
+}
+
+/* Start */
 boot();
 </script>
 
